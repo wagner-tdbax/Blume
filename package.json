@@ -7,6 +7,9 @@
     "build": "blume build"
   },
   "dependencies": {
-    "blume": "latest"
+    "blume": "^2.2.7"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
