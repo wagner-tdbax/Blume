@@ -15,17 +15,21 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '22.19'
           cache: 'npm'
-      - run: npm install
+      - uses: actions/configure-pages@v5
+      - run: npm ci
       - run: npx blume build
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ./dist
-      - uses: actions/deploy-pages@v5
+      - uses: actions/deploy-pages@v4
         id: deployment
